@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Detector de expresiones faciales usando la cámara del navegador." />
+    <title>Detector de expresiones faciales</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <p class="eyebrow">Detección en el navegador</p>
+        <h1>Detector de expresiones faciales</h1>
+        <p class="intro">
+          Activa la cámara para estimar sonrisas, sorpresa, tristeza, enfado, miedo, desgusto o una expresión neutral.
+        </p>
+      </header>
+
+      <section class="content">
+        <div class="camera-panel">
+          <video id="video" autoplay muted playsinline aria-label="Vista de la cámara"></video>
+          <div class="controls">
+            <button id="start-camera" class="button button-primary" type="button">Activar cámara</button>
+            <button id="stop-camera" class="button button-secondary" type="button" disabled>Detener</button>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite">Listo para iniciar.</p>
+          <p class="privacy-note">La imagen se procesa en tu dispositivo y no se graba ni se envía a un servidor.</p>
+        </div>
+
+        <aside class="results-panel" aria-label="Resultado de la detección">
+          <p class="panel-label">Expresión detectada</p>
+          <div class="current-result">
+            <strong id="current-expression">Sin rostro</strong>
+            <span id="current-score">—</span>
+          </div>
+          <div id="expression-list" class="expression-list"></div>
+          <p class="disclaimer">Resultado orientativo, no diagnóstico.</p>
+        </aside>
+      </section>
+
+      <noscript>Necesitas habilitar JavaScript para usar el detector.</noscript>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
